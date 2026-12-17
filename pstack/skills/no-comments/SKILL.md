@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # No comments
 
+Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.
+
 Spawn Comment Sicko. Act on accepted findings.
 
 Defer to Comment Sicko's fresh perspective.
