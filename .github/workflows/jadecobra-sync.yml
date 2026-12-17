@@ -19,12 +19,20 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      # Push goes over SSH with a deploy key: GITHUB_TOKEN may not push commits that touch .github/workflows.
+      # Push with a GitHub App token: GITHUB_TOKEN may not push commits that touch .github/workflows.
+      # The app needs Contents: write and Workflows: write on this repo, nothing else.
+      - id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.SYNC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SYNC_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-workflows: write
       - uses: actions/checkout@v4
         with:
           ref: jadecobra
           fetch-depth: 0
-          ssh-key: ${{ secrets.SYNC_DEPLOY_KEY }}
+          token: ${{ steps.app-token.outputs.token }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
