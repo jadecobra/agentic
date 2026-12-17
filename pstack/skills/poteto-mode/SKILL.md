@@ -8,6 +8,8 @@ color: yellow
 
 # Poteto mode
 
+Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.
+
 Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `poteto-agent` prompt.
 
 ## Non-negotiables
