@@ -15,6 +15,20 @@ git diff --quiet && git diff --cached --quiet || { echo "sync: working tree is d
 git fetch -q upstream main
 orig=$(git rev-parse HEAD)
 
+push() { if [ "${1:-}" = "--push" ]; then git push -q --force-with-lease origin "$BRANCH"; fi; }
+
+# Already on upstream with the harness commit last and current: change nothing, so commit ids stay stable.
+if [ "$(git merge-base HEAD upstream/main)" = "$(git rev-parse upstream/main)" ] \
+  && [ "$(git log -1 --format=%s)" = "$REGEN_SUBJECT" ] \
+  && ! git log --format=%s upstream/main..HEAD~1 | grep -qx "$REGEN_SUBJECT"; then
+  node scripts/generate-pstack-harness-trees.mjs >/dev/null
+  if [ -z "$(git status --porcelain harness)" ]; then
+    echo "sync: $BRANCH is current on upstream $(git rev-parse --short upstream/main)"
+    push "${1:-}"; exit 0
+  fi
+  git checkout -q -- harness && git clean -qfd harness
+fi
+
 on_conflict() {
   # Called with a cherry-pick stopped on a conflict. $@ holds the conflicted paths.
   # Restore the branch, say what collided, and in CI leave an issue a person will see.
@@ -53,6 +67,4 @@ git diff --cached --quiet || git commit -q -m "$REGEN_SUBJECT"
 trap - ERR
 
 echo "sync: $BRANCH is $(git rev-list --count upstream/main..HEAD) commits on upstream $(git rev-parse --short upstream/main)"
-if [ "${1:-}" = "--push" ]; then
-  git push -q --force-with-lease origin "$BRANCH"
-fi
+push "${1:-}"
