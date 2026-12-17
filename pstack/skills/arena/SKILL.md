@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Arena
 
+Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.
+
 Open a todolist with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
 
 ## Phase A: Frame
