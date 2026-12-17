@@ -17,11 +17,22 @@ orig=$(git rev-parse HEAD)
 
 push() { if [ "${1:-}" = "--push" ]; then git push -q --force-with-lease origin "$BRANCH"; fi; }
 
+# Build the harness and give it a version of its own. Claude Code updates a plugin only when the version
+# string changes, and the fork would otherwise keep upstream's. Stamp: <upstream>-jadecobra.<UTC time of $1>.
+build() {
+  node scripts/generate-pstack-harness-trees.mjs >/dev/null
+  local base stamp
+  base=$(node -p 'require("./pstack/.cursor-plugin/plugin.json").version')
+  stamp=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y%m%d%H%M%S "$1")
+  V="$base-jadecobra.$stamp" node -e 'const fs=require("fs");for(const f of process.argv.slice(1)){const j=JSON.parse(fs.readFileSync(f));j.version=process.env.V;fs.writeFileSync(f,JSON.stringify(j,null,2)+"\n")}' \
+    harness/pstack/claude-code/plugin.json harness/pstack/claude-code/.claude-plugin/plugin.json
+}
+
 # Already on upstream with the harness commit last and current: change nothing, so commit ids stay stable.
 if [ "$(git merge-base HEAD upstream/main)" = "$(git rev-parse upstream/main)" ] \
   && [ "$(git log -1 --format=%s)" = "$REGEN_SUBJECT" ] \
   && ! git log --format=%s upstream/main..HEAD~1 | grep -qx "$REGEN_SUBJECT"; then
-  node scripts/generate-pstack-harness-trees.mjs >/dev/null
+  build HEAD~1
   if [ -z "$(git status --porcelain harness)" ]; then
     echo "sync: $BRANCH is current on upstream $(git rev-parse --short upstream/main)"
     push "${1:-}"; exit 0
@@ -61,7 +72,7 @@ for c in $commits; do
   fi
 done
 
-node scripts/generate-pstack-harness-trees.mjs >/dev/null
+build HEAD
 git add harness
 git diff --cached --quiet || git commit -q -m "$REGEN_SUBJECT"
 trap - ERR
