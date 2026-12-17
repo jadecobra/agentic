@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # How
 
+Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.
+
 Explore the codebase to answer "how does X work?" questions.
 
 If the scope is ambiguous, state your interpretation and explore. The user can redirect.
