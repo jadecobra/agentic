@@ -1,0 +1,38 @@
+name: jadecobra sync
+
+# Weekly: replay the jadecobra branch onto cursor/plugins main, rebuild the harness, push.
+# On a conflict, jadecobra/sync.sh restores the branch and opens or comments on an issue.
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: jadecobra-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      # Push goes over SSH with a deploy key: GITHUB_TOKEN may not push commits that touch .github/workflows.
+      - uses: actions/checkout@v4
+        with:
+          ref: jadecobra
+          fetch-depth: 0
+          ssh-key: ${{ secrets.SYNC_DEPLOY_KEY }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "jadecobra-sync"
+          git config user.email "jadecobra-sync@users.noreply.github.com"
+          git remote add upstream https://github.com/cursor/plugins.git
+          jadecobra/sync.sh --push
