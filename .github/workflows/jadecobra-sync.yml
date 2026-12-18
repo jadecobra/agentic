@@ -1,8 +1,11 @@
 name: jadecobra sync
 
-# Weekly: replay the jadecobra branch onto cursor/plugins main, rebuild the harness, push.
+# Replay the jadecobra branch onto cursor/plugins main, rebuild the harness, push it and publish dist:
+# weekly, on demand, and after every push to jadecobra (a merged PR) except the sync's own.
 # On a conflict, jadecobra/sync.sh restores the branch and opens or comments on an issue.
 on:
+  push:
+    branches: [jadecobra]
   schedule:
     - cron: "17 9 * * 1"
   workflow_dispatch:
@@ -17,6 +20,9 @@ permissions:
 
 jobs:
   sync:
+    # The sync's own push ends in the regenerate commit, and so does a local `sync.sh --push`, which
+    # already published dist. Skipping those keeps the sync from retriggering itself.
+    if: "${{ github.event_name != 'push' || !startsWith(github.event.head_commit.message, 'jadecobra: regenerate harness') }}"
     runs-on: ubuntu-latest
     steps:
       # Push with a GitHub App token: GITHUB_TOKEN may not push commits that touch .github/workflows.
