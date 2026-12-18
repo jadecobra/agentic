@@ -31,6 +31,12 @@ push() { if [ "${1:-}" = "--push" ]; then git push -q --force-with-lease origin 
 # string changes, and the fork would otherwise keep upstream's. Stamp: <upstream>-jadecobra.<UTC time of $1>.
 build() {
   node scripts/generate-pstack-harness-trees.mjs >/dev/null
+  # Skills bundled from elsewhere in this repo are listed once, in package.json `pi.skills`.
+  # pi reads them in place. Claude Code installs the harness, so copy them in, fresh each build.
+  local extra
+  for extra in $(node -p 'require("./package.json").pi.skills.filter(p => p !== "./pstack/skills").join(" ")'); do
+    cp -R "$extra" harness/pstack/claude-code/skills/
+  done
   local base stamp
   base=$(node -p 'require("./pstack/.cursor-plugin/plugin.json").version')
   stamp=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y%m%d%H%M%S "$1")

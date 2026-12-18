@@ -7,7 +7,10 @@
   ],
   "pi": {
     "skills": [
-      "./pstack/skills"
+      "./pstack/skills",
+      "./cursor-team-kit/skills/deslop",
+      "./cursor-team-kit/skills/control-cli",
+      "./cursor-team-kit/skills/control-ui"
     ]
   }
 }
