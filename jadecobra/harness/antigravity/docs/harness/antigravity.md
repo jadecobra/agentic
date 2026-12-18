@@ -40,7 +40,7 @@ Model names change. Take them from the `Model` values the `invoke_subagent` sche
 | `auto` or `inherit-parent` | Omit the model, or pass `inherit`. |
 | The `model:` line in `poteto-agent`'s file | Removed in this tree, because Antigravity skips an agent whose model it rejects. Pass a model on the call instead. |
 | The `pstack-models.mdc` rule | `~/.gemini/config/rules/pstack-models.md`. Antigravity does not inject it, so read it at the start of any skill that spawns subagents. If the file or the role's line is missing, use the skill's default mapped with this table. |
-| "Another vendor's model" for a cross-model review | Antigravity offers one vendor. Use a different listed model, and say the review is single-vendor. |
+| "Another vendor's model" for a cross-model review | Antigravity lists Gemini and Claude models, so take the reviewer from the other family. |
 
 ## setup-pstack
 
