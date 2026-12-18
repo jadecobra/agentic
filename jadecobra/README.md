@@ -13,6 +13,10 @@ Local rules live in each skill's `jadecobra.md`, never in upstream lines. `SKILL
 - `.github/workflows/jadecobra-sync.yml` runs `sync.sh --push` every Monday at 09:17 UTC and after every push to `jadecobra` except its own, with a GitHub App token limited to Contents and Workflows write.
 - `.github/workflows/jadecobra-pr.yml` runs `sync.sh` without `--push` on each PR, then squash-merges a green non-draft PR from a branch in this repo. A fork's PR is checked but waits for the owner.
 
+## Guard hooks
+
+`jadecobra/harness/guards/guards.py` holds the checks (gh heredoc with backticks, piped checks without `pipefail`, recursive grep without `--exclude-dir`) with no harness I/O. Each harness has a thin adapter: Antigravity `scripts/guard-*.py`, Claude Code `hooks/hooks.json` plus `hooks/guard-bash.py`, pi `jadecobra/harness/pi/guards.js` (a `tool_call` extension listed in `package.json`, which calls the same module). `sync.sh` copies `guards.py` beside the Antigravity and Claude Code adapters and runs `jadecobra/test-guards.py` against the built trees. pi has no build step, so it needs `python3` on PATH and lets the command through without it.
+
 ## Install
 
 Everything installs from `dist`, the default branch. `jadecobra` is rewritten on every sync; `dist` gets one new commit with the same files each time, so it only moves forward.
