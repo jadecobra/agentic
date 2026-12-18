@@ -91,6 +91,9 @@ build() {
   local extra
   for extra in $(bundled); do cp -R "$extra" harness/pstack/claude-code/skills/; done
   cursor_tree antigravity "Antigravity"
+  cp jadecobra/harness/guards/guards.py harness/pstack/antigravity/scripts/
+  mkdir -p harness/pstack/claude-code/hooks
+  cp jadecobra/harness/claude-code/hooks/* jadecobra/harness/guards/guards.py harness/pstack/claude-code/hooks/
   cursor_tree grok "Grok Build"
 
   local base stamp
@@ -105,13 +108,16 @@ build() {
 # Fail the sync on a broken skill tree before anything is committed or pushed.
 lint() { node jadecobra/lint-skill-tree.mjs; }
 
+# Each harness adapter must block and allow the commands its guards name. Runs the built trees, which is what ships.
+guard_tests() { python3 jadecobra/test-guards.py; }
+
 # Already on upstream with the harness commit last and current: change nothing, so commit ids stay stable.
 if [ "$(git merge-base HEAD upstream/main)" = "$(git rev-parse upstream/main)" ] \
   && [ "$(git log -1 --format=%s)" = "$REGEN_SUBJECT" ] \
   && ! git log --format=%s upstream/main..HEAD~1 | grep -qx "$REGEN_SUBJECT"; then
   build HEAD~1
   # No replay has started, so the branch is untouched: drop the rebuilt harness and stop.
-  lint || { git checkout -q -- harness && git clean -qfd harness; exit 1; }
+  { lint && guard_tests; } || { git checkout -q -- harness && git clean -qfd harness; exit 1; }
   if [ -z "$(git status --porcelain harness)" ]; then
     echo "sync: $BRANCH is current on upstream $(git rev-parse --short upstream/main)"
     push "${1:-}"; exit 0
@@ -154,6 +160,7 @@ done
 
 build HEAD
 lint  # the ERR trap restores $BRANCH on failure
+guard_tests
 git add harness
 git diff --cached --quiet || git commit -q -m "$REGEN_SUBJECT"
 trap - ERR
