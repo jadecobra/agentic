@@ -25,7 +25,28 @@ if git fetch -q origin "$BRANCH" 2>/dev/null && git rev-parse -q --verify "origi
 fi
 orig=$(git rev-parse HEAD)
 
-push() { if [ "${1:-}" = "--push" ]; then git push -q --force-with-lease origin "$BRANCH"; fi; }
+# $BRANCH is rewritten on every replay. Installs read `dist`, which only fast-forwards: each publish adds one
+# commit holding $BRANCH's exact tree on top of the previous `dist`, because some hosts (Grok) update with
+# `git pull --ff-only`. Nothing is published when `dist` already has this tree.
+publish() {
+  local tree commit
+  tree=$(git rev-parse "HEAD^{tree}")
+  if git fetch -q origin dist 2>/dev/null && git rev-parse -q --verify origin/dist >/dev/null; then
+    [ "$(git rev-parse "origin/dist^{tree}")" = "$tree" ] && return 0
+    commit=$(git commit-tree "$tree" -p origin/dist -m "dist: $BRANCH $(git rev-parse --short HEAD) on upstream $(git rev-parse --short upstream/main)")
+  else
+    commit=$(git rev-parse HEAD)
+  fi
+  git push -q origin "$commit:refs/heads/dist"
+  echo "sync: published dist $(git rev-parse --short "$commit")"
+}
+
+push() {
+  if [ "${1:-}" = "--push" ]; then
+    git push -q --force-with-lease origin "$BRANCH"
+    publish
+  fi
+}
 
 # Skills bundled from elsewhere in this repo, listed once in package.json `pi.skills`. pi reads them in place.
 bundled() { node -p 'require("./package.json").pi.skills.filter(p => p !== "./pstack/skills").join(" ")'; }
