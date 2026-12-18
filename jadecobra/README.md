@@ -18,7 +18,7 @@ Everything installs from `dist`, the default branch. `jadecobra` is rewritten on
 
 - Claude Code: `claude plugin marketplace add jadecobra/agentic`, then `claude plugin install pstack@jadecobra`.
 - Grok Build: `grok plugin install 'jadecobra/agentic@dist#harness/pstack/grok' --trust`.
-- Antigravity: symlink `~/.gemini/config/plugins/pstack` to `harness/pstack/antigravity` in a clone.
+- Antigravity: symlink `~/.gemini/config/plugins/pstack` to `harness/pstack/antigravity` in a clone. It reads that clone, so it updates when `sync.sh` runs there, not when CI pushes.
 - pi: `pi install https://github.com/jadecobra/agentic`.
 
 Generated output stays in one last commit, `jadecobra: regenerate harness`. Never edit `harness/` by hand.
