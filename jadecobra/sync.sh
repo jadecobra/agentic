@@ -8,6 +8,7 @@ cd "$(git rev-parse --show-toplevel)"
 REGEN_SUBJECT="jadecobra: regenerate harness"
 BRANCH=${JADECOBRA_BRANCH:-jadecobra}
 REPO=${GITHUB_REPOSITORY:-jadecobra/agentic}  # never let gh guess: `upstream` is cursor/plugins
+MODE=${1:-}  # --push publishes; without it the run only proves the replay and build (PR checks)
 
 [ "$(git branch --show-current)" = "$BRANCH" ] || { echo "sync: not on $BRANCH" >&2; exit 1; }
 git diff --quiet && git diff --cached --quiet || { echo "sync: working tree is dirty" >&2; exit 1; }
@@ -115,7 +116,8 @@ fi
 
 on_conflict() {
   # Called with a cherry-pick stopped on a conflict. $@ holds the conflicted paths.
-  # Restore the branch, say what collided, and in CI leave an issue a person will see.
+  # Restore the branch, say what collided, and from a CI publish run leave an issue a person will see.
+  # A PR check fails red instead: its conflict belongs to the PR, not to the branch.
   local onto report
   onto=$(git rev-parse --short upstream/main)
   report="Replaying $BRANCH onto upstream $onto stopped at ${c:0:7}, conflicts in: ${*:-none, so the pick failed for another reason}"
@@ -123,7 +125,7 @@ on_conflict() {
   git cherry-pick --abort 2>/dev/null || true
   git reset -q --hard "$orig"
   echo "sync: $report" >&2
-  if [ "${CI:-}" = "true" ]; then
+  if [ "${CI:-}" = "true" ] && [ "$MODE" = "--push" ]; then
     local title="sync: replay onto upstream conflicts" open
     open=$(gh issue list -R "$REPO" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
     if [ -n "$open" ]; then gh issue comment -R "$REPO" "$open" --body "$report"
