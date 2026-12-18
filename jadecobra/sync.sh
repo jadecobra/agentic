@@ -13,6 +13,16 @@ REPO=${GITHUB_REPOSITORY:-jadecobra/agentic}  # never let gh guess: `upstream` i
 git diff --quiet && git diff --cached --quiet || { echo "sync: working tree is dirty" >&2; exit 1; }
 
 git fetch -q upstream main
+
+# CI rewrites the branch on every replay, so a local copy can hold the same changes under other ids.
+# When origin already has every local source commit (compared by patch, not id), adopt origin's branch.
+if git fetch -q origin "$BRANCH" 2>/dev/null && git rev-parse -q --verify "origin/$BRANCH" >/dev/null; then
+  local_only=$(git cherry -v "origin/$BRANCH" HEAD | grep '^+' | grep -v " $REGEN_SUBJECT$" || true)
+  if [ -z "$local_only" ] && [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/$BRANCH")" ]; then
+    git reset -q --hard "origin/$BRANCH"
+    echo "sync: adopted origin/$BRANCH, which already has every local commit"
+  fi
+fi
 orig=$(git rev-parse HEAD)
 
 push() { if [ "${1:-}" = "--push" ]; then git push -q --force-with-lease origin "$BRANCH"; fi; }
