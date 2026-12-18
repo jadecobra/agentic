@@ -37,6 +37,32 @@ build() {
   for extra in $(node -p 'require("./package.json").pi.skills.filter(p => p !== "./pstack/skills").join(" ")'); do
     cp -R "$extra" harness/pstack/claude-code/skills/
   done
+
+  # Antigravity reads the Cursor-format tree: pstack/ plus the fork's Antigravity extras, the bundled
+  # skills, and one line per SKILL.md that sends it to the Antigravity adapter.
+  local ag=harness/pstack/antigravity
+  rm -rf "$ag" && mkdir -p "$ag"
+  cp -R pstack/. "$ag"/
+  cp -R jadecobra/harness/antigravity/. "$ag"/
+  for extra in $(node -p 'require("./package.json").pi.skills.filter(p => p !== "./pstack/skills").join(" ")'); do
+    cp -R "$extra" "$ag"/skills/
+  done
+  node -e '
+    const fs = require("fs"), path = require("path");
+    const dir = process.argv[1];
+    const line = "In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.";
+    for (const s of fs.readdirSync(path.join(dir, "skills"))) {
+      const f = path.join(dir, "skills", s, "SKILL.md");
+      if (!fs.existsSync(f)) continue;
+      const t = fs.readFileSync(f, "utf8");
+      if (/^# /m.test(t) && !t.includes(line)) fs.writeFileSync(f, t.replace(/^(# .*)\n+/m, `$1\n\n${line}\n\n`));
+    }
+    const m = path.join(dir, ".cursor-plugin", "plugin.json");
+    const j = JSON.parse(fs.readFileSync(m, "utf8"));
+    j.displayName = "pstack"; j.logo = "assets/logo.png";
+    fs.writeFileSync(m, JSON.stringify(j, null, 2) + "\n");
+  ' "$ag"
+
   local base stamp
   base=$(node -p 'require("./pstack/.cursor-plugin/plugin.json").version')
   stamp=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y%m%d%H%M%S "$1")
