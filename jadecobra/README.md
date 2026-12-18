@@ -24,6 +24,6 @@ Everything installs from `dist`, the default branch. `jadecobra` is rewritten on
 - Claude Code: `claude plugin marketplace add jadecobra/agentic`, then `claude plugin install pstack@jadecobra`.
 - Grok Build: `grok plugin install 'jadecobra/agentic@dist#harness/pstack/grok' --trust`.
 - Antigravity: `agy plugin install` copies a git source once and cannot update it, so a launchd job fast-forwards a read-only clone of `dist` and the plugin symlink points at that clone. See `antigravity-update/README.md`.
-- pi: `pi install https://github.com/jadecobra/agentic`.
+- pi: `pi install https://github.com/jadecobra/agentic`. A plain `pi update` skips packages and pi has no setting that updates them on start, so the Antigravity daily job also runs `pi update https://github.com/jadecobra/agentic`.
 
 Generated output stays in one last commit, `jadecobra: regenerate harness`. Never edit `harness/` by hand.
