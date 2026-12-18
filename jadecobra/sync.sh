@@ -102,11 +102,16 @@ build() {
     harness/pstack/grok/plugin.json harness/pstack/grok/.cursor-plugin/plugin.json
 }
 
+# Fail the sync on a broken skill tree before anything is committed or pushed.
+lint() { node jadecobra/lint-skill-tree.mjs; }
+
 # Already on upstream with the harness commit last and current: change nothing, so commit ids stay stable.
 if [ "$(git merge-base HEAD upstream/main)" = "$(git rev-parse upstream/main)" ] \
   && [ "$(git log -1 --format=%s)" = "$REGEN_SUBJECT" ] \
   && ! git log --format=%s upstream/main..HEAD~1 | grep -qx "$REGEN_SUBJECT"; then
   build HEAD~1
+  # No replay has started, so the branch is untouched: drop the rebuilt harness and stop.
+  lint || { git checkout -q -- harness && git clean -qfd harness; exit 1; }
   if [ -z "$(git status --porcelain harness)" ]; then
     echo "sync: $BRANCH is current on upstream $(git rev-parse --short upstream/main)"
     push "${1:-}"; exit 0
@@ -148,6 +153,7 @@ for c in $commits; do
 done
 
 build HEAD
+lint  # the ERR trap restores $BRANCH on failure
 git add harness
 git diff --cached --quiet || git commit -q -m "$REGEN_SUBJECT"
 trap - ERR
