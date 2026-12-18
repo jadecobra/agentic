@@ -10,7 +10,7 @@ pstack from cursor/plugins plus the owner's lessons. `jadecobra/README.md` expla
 ## Pull requests
 
 - Target `jadecobra`. Never target `dist`, which the sync publishes, or `main`, which mirrors upstream.
-- A PR merges once it is green. After opening it, watch its checks to a green terminal state, then squash-merge: `gh pr merge <n> --squash --delete-branch`. Fix a red check, never merge around it. Squash is the only merge method, because the sync replays commits with cherry-pick, which cannot replay a merge commit.
-- No check runs on PRs yet (see issue #2). Until one does, run `jadecobra/sync.sh` without `--push` on the PR branch, plus `agy plugin validate harness/pstack/antigravity --strict` and `grok plugin validate harness/pstack/grok`, and say in the PR that you did.
-- After the merge, publish with `gh workflow run "jadecobra sync" -R jadecobra/agentic`. It rebuilds the harness and moves `dist`.
-- `jadecobra` is rewritten on every sync, so rebase an open PR onto the new `jadecobra` before merging.
+- Open the PR and stop. `.github/workflows/jadecobra-pr.yml` replays it onto upstream and rebuilds the harness. Once that passes, it squash-merges any non-draft PR from a branch in this repo, and the merge starts "jadecobra sync", which publishes `dist`. Open a draft to hold a PR back.
+- A red check means the PR is wrong. Fix it on the branch. Never merge around it.
+- Squash is the only merge method, because the sync replays commits with cherry-pick, which cannot replay a merge commit.
+- `jadecobra` is rewritten on every sync. If the check fails on a conflict in `harness/`, rebase the PR onto the new `jadecobra`.
