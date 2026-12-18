@@ -1,0 +1,59 @@
+name: jadecobra pr
+
+# A PR to jadecobra is green when it replays onto cursor/plugins main and the harness rebuilds.
+# Once green, the merge job squash-merges it, and that push starts "jadecobra sync", which publishes dist.
+on:
+  pull_request:
+    branches: [jadecobra]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: jadecobra-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Every overlay has its pointer line
+        run: jadecobra/pointer.sh && git diff --exit-code
+      - name: Replay onto upstream and rebuild the harness
+        run: |
+          git config user.name "jadecobra-sync"
+          git config user.email "jadecobra-sync@users.noreply.github.com"
+          git remote add upstream https://github.com/cursor/plugins.git
+          git checkout -q -B pr-check
+          JADECOBRA_BRANCH=pr-check jadecobra/sync.sh
+
+  merge:
+    needs: check
+    # Only branches in this repo, which takes write access to push, and never a draft. A fork's PR is
+    # checked but waits for the owner: these skills load into every agent the owner runs.
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      # Merge with the App token: a merge made with GITHUB_TOKEN starts no workflow, so dist would not publish.
+      - id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.SYNC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SYNC_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-workflows: write
+      # --match-head-commit: merge only the commit the check proved, never one pushed while it ran.
+      - name: Squash-merge
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: >
+          gh pr merge ${{ github.event.pull_request.number }} -R ${{ github.repository }}
+          --squash --delete-branch --match-head-commit ${{ github.event.pull_request.head.sha }}
