@@ -14,7 +14,11 @@ Local rules live in each skill's `jadecobra.md`, never in upstream lines. `SKILL
 
 ## Install
 
+Everything installs from `dist`, the default branch. `jadecobra` is rewritten on every sync; `dist` gets one new commit with the same files each time, so it only moves forward.
+
 - Claude Code: `claude plugin marketplace add jadecobra/agentic`, then `claude plugin install pstack@jadecobra`.
+- Grok Build: `grok plugin install 'jadecobra/agentic@dist#harness/pstack/grok' --trust`.
+- Antigravity: symlink `~/.gemini/config/plugins/pstack` to `harness/pstack/antigravity` in a clone.
 - pi: `pi install https://github.com/jadecobra/agentic`.
 
 Generated output stays in one last commit, `jadecobra: regenerate harness`. Never edit `harness/` by hand.
