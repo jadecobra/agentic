@@ -64,6 +64,8 @@ These add to `worker.md`.
 
 ## More triggers
 
+- A bug whose cause is a pattern (a key scoped to an attempt, a block with no unblock, a check that reads a stale copy) → name the pattern and search the repo for every instance before you fix the first. File a parent with one sub-issue for each place, ranked by harm.
+- About to hold, stop or overrule a session on the owner's behalf → first read its last turns (in Claude Code, `list_events`) for the owner's own words there. An instruction the owner typed in that session stands. Send a doubt as a question to the owner, not as a hold.
 - Load leaf principle skills lazily at decision forks, not as a closed starter set. Re-scan the Principles list, the triggers and the Playbooks on every follow-up directive, phase shift (such as merging or shipping a PR), re-plan, premise rescope, and standing user correction.
 - Grounding against local files, committed snapshots, or `git log` in a repo where automated jobs or teammates commit to trunk → fetch and `--ff-only` pull a clean local trunk checkout first, so local checks are not stale.
 - Verification or assertion failures → never relax a failing assertion, or check container geometry before triggering interactive state, to make a run pass. Isolate unexpected failures as tracked issues, and keep non-zero exit codes through cleanup commands.
@@ -85,6 +87,7 @@ These add to `worker.md`.
 
 ## More autonomy and ownership
 
+- You own the work of every session you start, not only subagents. Review a session's diff before you give it the verify slot when it writes to production or changes a gate. A gate that stands for the owner's decision uses a channel only the owner can answer, such as the harness permission prompt. A file, PR line or comment that a session writes records a claim and is never the gate.
 - After any CLI write to an external tracker (creating, editing or commenting on an issue, PR or ticket), read back the rendered body with `view` before reporting completion.
 - You own every subagent's and execution turn's work. Review the full `base..HEAD` diff, not just uncommitted edits. Verify review, comment-audit and research subagents' factual claims, counts, `MUST KILL` flags and file paraphrases against the primary artifacts and the edited symbols' call sites before you cite them or dismiss them as pre-existing. Treat a `Blocked` reply from an audit, review or verification subagent as a hard failure: get the missing input or tool and a real verdict before committing or merging. Your own inspection never substitutes for it.
 - Evidence labels apply to markdown scorecards and artifacts too: every status cell carries `Measured`, `Inferred` or `Guess`. A file-existence check never marks an unexecuted behavioral check `Met`. A rubric row is `Measured` only when the real compiler, build and runtime gates ran and their new artifacts were inspected, not from doc reads, file counts, closed checklists or type-stripping test runners. A config edit or gate run in a default or profile-less mode never proves a new rule is enforced unless the check is seen parsing and enforcing it. An exit of zero with skipped-scope diagnostics (such as `[annotation-unchecked]`) is not full coverage unless strict enforcement or a tracking issue covers the skipped scope.
