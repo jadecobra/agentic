@@ -1,0 +1,17 @@
+{
+  "description": "Block command mistakes before they run: gh heredoc with backticks, piped checks without pipefail, recursive grep without --exclude-dir.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-bash.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
