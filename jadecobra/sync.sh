@@ -27,30 +27,22 @@ orig=$(git rev-parse HEAD)
 
 push() { if [ "${1:-}" = "--push" ]; then git push -q --force-with-lease origin "$BRANCH"; fi; }
 
-# Build the harness and give it a version of its own. Claude Code updates a plugin only when the version
-# string changes, and the fork would otherwise keep upstream's. Stamp: <upstream>-jadecobra.<UTC time of $1>.
-build() {
-  node scripts/generate-pstack-harness-trees.mjs >/dev/null
-  # Skills bundled from elsewhere in this repo are listed once, in package.json `pi.skills`.
-  # pi reads them in place. Claude Code installs the harness, so copy them in, fresh each build.
-  local extra
-  for extra in $(node -p 'require("./package.json").pi.skills.filter(p => p !== "./pstack/skills").join(" ")'); do
-    cp -R "$extra" harness/pstack/claude-code/skills/
-  done
+# Skills bundled from elsewhere in this repo, listed once in package.json `pi.skills`. pi reads them in place.
+bundled() { node -p 'require("./package.json").pi.skills.filter(p => p !== "./pstack/skills").join(" ")'; }
 
-  # Antigravity reads the Cursor-format tree: pstack/ plus the fork's Antigravity extras, the bundled
-  # skills, and one line per SKILL.md that sends it to the Antigravity adapter.
-  local ag=harness/pstack/antigravity
-  rm -rf "$ag" && mkdir -p "$ag"
-  cp -R pstack/. "$ag"/
-  cp -R jadecobra/harness/antigravity/. "$ag"/
-  for extra in $(node -p 'require("./package.json").pi.skills.filter(p => p !== "./pstack/skills").join(" ")'); do
-    cp -R "$extra" "$ag"/skills/
-  done
-  node -e '
+# A Cursor-format tree for a host that reads one: pstack/ plus jadecobra/harness/<host>/, the bundled skills,
+# and one line per SKILL.md that sends the agent to that host's adapter. Agent `model:` lines hold Cursor
+# slugs that these hosts reject (Antigravity skips the agent), so they are dropped.
+cursor_tree() {
+  local host=$1 label=$2 dir=harness/pstack/$1 extra
+  rm -rf "$dir" && mkdir -p "$dir"
+  cp -R pstack/. "$dir"/
+  cp -R "jadecobra/harness/$host/." "$dir"/
+  for extra in $(bundled); do cp -R "$extra" "$dir"/skills/; done
+  LABEL="$label" HOST="$host" node -e '
     const fs = require("fs"), path = require("path");
-    const dir = process.argv[1];
-    const line = "In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.";
+    const dir = process.argv[1], { LABEL, HOST } = process.env;
+    const line = `In ${LABEL}, read [the ${LABEL} adapter](../../docs/harness/${HOST}.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to ${LABEL}.`;
     for (const s of fs.readdirSync(path.join(dir, "skills"))) {
       const f = path.join(dir, "skills", s, "SKILL.md");
       if (!fs.existsSync(f)) continue;
@@ -62,18 +54,30 @@ build() {
       j.displayName = "pstack"; j.logo = "assets/logo.png";
       fs.writeFileSync(m, JSON.stringify(j, null, 2) + "\n");
     }
-    // Agent files carry a Cursor model slug that Antigravity rejects, which makes it skip the agent. Drop it: the agent runs on the session model.
     for (const a of fs.readdirSync(path.join(dir, "agents"))) {
       const f = path.join(dir, "agents", a);
       fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/^model:.*\n/m, ""));
     }
-  ' "$ag"
+  ' "$dir"
+}
+
+# Build every harness tree and give the installable ones a version of their own. Claude Code and Grok update a
+# plugin only when the version string changes, and the fork would otherwise keep upstream's.
+# Stamp: <upstream>-jadecobra.<UTC time of $1>.
+build() {
+  node scripts/generate-pstack-harness-trees.mjs >/dev/null
+  local extra
+  for extra in $(bundled); do cp -R "$extra" harness/pstack/claude-code/skills/; done
+  cursor_tree antigravity "Antigravity"
+  cursor_tree grok "Grok Build"
 
   local base stamp
   base=$(node -p 'require("./pstack/.cursor-plugin/plugin.json").version')
   stamp=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y%m%d%H%M%S "$1")
   V="$base-jadecobra.$stamp" node -e 'const fs=require("fs");for(const f of process.argv.slice(1)){const j=JSON.parse(fs.readFileSync(f));j.version=process.env.V;fs.writeFileSync(f,JSON.stringify(j,null,2)+"\n")}' \
-    harness/pstack/claude-code/plugin.json harness/pstack/claude-code/.claude-plugin/plugin.json
+    harness/pstack/claude-code/plugin.json harness/pstack/claude-code/.claude-plugin/plugin.json \
+    harness/pstack/antigravity/plugin.json harness/pstack/antigravity/.cursor-plugin/plugin.json \
+    harness/pstack/grok/plugin.json harness/pstack/grok/.cursor-plugin/plugin.json
 }
 
 # Already on upstream with the harness commit last and current: change nothing, so commit ids stay stable.
