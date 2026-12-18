@@ -31,13 +31,16 @@ The rows come from the hand-adapted Antigravity copy this fork replaced. Check a
 
 ## Models
 
+Model names change. Take them from the `Model` values the `invoke_subagent` schema lists, or from `agy models` (the `gemini-4-*` family as of Dec 2026), never from this file.
+
 | Cursor | Antigravity |
 | --- | --- |
-| A strong slug such as `claude-opus-5-5-xhigh` | `Model: "pro"` (`gemini-3.1-pro`). |
-| A fast slug such as `grok-4.7-xhigh-fast`, `claude-opus-5-5-high-fast` | `Model: "flash"` (`gemini-3.8-flash`), or `flash_lite` for mechanical batches. |
-| `auto` or `inherit-parent` | `Model: "inherit"`. |
+| A strong slug such as `claude-opus-5-5-xhigh` | The strongest listed model at the same effort. |
+| A fast slug such as `claude-opus-5-5-high-fast`, `grok-4.7-xhigh-fast` | A faster listed model at that effort. |
+| `auto` or `inherit-parent` | Omit the model, or pass `inherit`. |
+| The `model:` line in `poteto-agent`'s file | Removed in this tree, because Antigravity skips an agent whose model it rejects. Pass a model on the call instead. |
 | The `pstack-models.mdc` rule | `~/.gemini/config/rules/pstack-models.md`. Antigravity does not inject it, so read it at the start of any skill that spawns subagents. If the file or the role's line is missing, use the skill's default mapped with this table. |
-| "Another vendor's model" for a cross-model review | Antigravity offers one vendor. Use a different tier, or `pro`, and say the review is single-vendor. |
+| "Another vendor's model" for a cross-model review | Antigravity offers one vendor. Use a different listed model, and say the review is single-vendor. |
 
 ## setup-pstack
 
