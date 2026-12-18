@@ -1,0 +1,58 @@
+{
+  "guard-gh-heredoc": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/guard-gh-heredoc.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "guard-pipefail": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/guard-pipefail.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "guard-recursive-grep": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/guard-recursive-grep.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "guard-watch-timeout": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/guard-watch-timeout.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
