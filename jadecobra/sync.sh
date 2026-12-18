@@ -57,10 +57,16 @@ build() {
       const t = fs.readFileSync(f, "utf8");
       if (/^# /m.test(t) && !t.includes(line)) fs.writeFileSync(f, t.replace(/^(# .*)\n+/m, `$1\n\n${line}\n\n`));
     }
-    const m = path.join(dir, ".cursor-plugin", "plugin.json");
-    const j = JSON.parse(fs.readFileSync(m, "utf8"));
-    j.displayName = "pstack"; j.logo = "assets/logo.png";
-    fs.writeFileSync(m, JSON.stringify(j, null, 2) + "\n");
+    for (const m of [path.join(dir, "plugin.json"), path.join(dir, ".cursor-plugin", "plugin.json")]) {
+      const j = JSON.parse(fs.readFileSync(m, "utf8"));
+      j.displayName = "pstack"; j.logo = "assets/logo.png";
+      fs.writeFileSync(m, JSON.stringify(j, null, 2) + "\n");
+    }
+    // Agent files carry a Cursor model slug that Antigravity rejects, which makes it skip the agent. Drop it: the agent runs on the session model.
+    for (const a of fs.readdirSync(path.join(dir, "agents"))) {
+      const f = path.join(dir, "agents", a);
+      fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/^model:.*\n/m, ""));
+    }
   ' "$ag"
 
   local base stamp
