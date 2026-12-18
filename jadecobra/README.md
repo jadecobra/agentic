@@ -10,7 +10,8 @@ Local rules live in each skill's `jadecobra.md`, never in upstream lines. `SKILL
 
 - `sync.sh [--push]` replays the source commits onto upstream `main`, rebuilds `harness/`, stamps the Claude Code version (`<upstream>-jadecobra.<UTC time>`) and pushes. It changes nothing when the branch is already current. On a conflict it restores the branch; in CI it also opens or comments on an issue. Run it before any edit. The `reflect` overlay does.
 - `pointer.sh` adds the pointer line to every skill that has a `jadecobra.md`.
-- `.github/workflows/jadecobra-sync.yml` runs `sync.sh --push` every Monday at 09:17 UTC, with a GitHub App token limited to Contents and Workflows write.
+- `.github/workflows/jadecobra-sync.yml` runs `sync.sh --push` every Monday at 09:17 UTC and after every push to `jadecobra` except its own, with a GitHub App token limited to Contents and Workflows write.
+- `.github/workflows/jadecobra-pr.yml` runs `sync.sh` without `--push` on each PR, then squash-merges a green non-draft PR from a branch in this repo. A fork's PR is checked but waits for the owner.
 
 ## Install
 
