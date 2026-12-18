@@ -2,6 +2,7 @@
 
 These add to `SKILL.md`. Where they disagree, this file wins.
 
+- After the check passes, commit the proven files locally in the same turn. Don't wait to be asked. This overrides a harness default of committing only on request. Stage only the files the check proved, and push only when the task or the repo's rules say to.
 - Read the actual value, not a cached or derived representation. Computed style is the winner of the cascade, not the stylesheet.
 - A gate is unproven until it fails on the real artifact in the reader state that shows the bug. A green run on the current pin, or a fixture that omits the structure the rewrite keys on, does not count.
 - When testing an optimization or idempotency guard meant to skip work, verify the second run (the cache hit or bypass path), not only the cold run that populates state.
