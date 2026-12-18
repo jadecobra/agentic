@@ -1,0 +1,20 @@
+# jadecobra
+
+pstack from [cursor/plugins](https://github.com/cursor/plugins), plus lessons collected across Claude Code, pi, Antigravity and Grok. The `jadecobra` branch is upstream `main` with a few commits on top.
+
+## How the fork stays small
+
+Local rules live in each skill's `jadecobra.md`, never in upstream lines. `SKILL.md` gets one pointer line that loads it. Upstream never has a `jadecobra.md`, so a rebase only conflicts when upstream rewrites the line next to a pointer.
+
+## Tools
+
+- `sync.sh [--push]` replays the source commits onto upstream `main`, rebuilds `harness/`, stamps the Claude Code version (`<upstream>-jadecobra.<UTC time>`) and pushes. It changes nothing when the branch is already current. On a conflict it restores the branch; in CI it also opens or comments on an issue. Run it before any edit. The `reflect` overlay does.
+- `pointer.sh` adds the pointer line to every skill that has a `jadecobra.md`.
+- `.github/workflows/jadecobra-sync.yml` runs `sync.sh --push` every Monday at 09:17 UTC, with a GitHub App token limited to Contents and Workflows write.
+
+## Install
+
+- Claude Code: `claude plugin marketplace add jadecobra/agentic`, then `claude plugin install pstack@jadecobra`.
+- pi: `pi install https://github.com/jadecobra/agentic`.
+
+Generated output stays in one last commit, `jadecobra: regenerate harness`. Never edit `harness/` by hand.
