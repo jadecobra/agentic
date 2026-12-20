@@ -10,6 +10,7 @@ These rules add to `SKILL.md`, `worker.md` and the playbooks in this folder. Whe
 - An issue another session will work → it holds what you know, which is its risk, the files other areas also use, and the check that catches a mistake. Parts with different risk are sub-issues, riskiest last. It labels what you assume, and a premise the design rests on is checked before you write it as a fact.
 - Before you fan out on an issue → run `gh pr list --state all --search "<n>"` and check the linked sessions. Build on open work for that issue; never start a second copy of it.
 - Work in more than one wave → each wave is its own session or subagent. The lead keeps the plan and the results, not the work.
+- Told that a PR merged → read `gh pr view <n> --json state,mergedAt` and fetch trunk before acting on it. If trunk did not move, say so, and do not branch from the old head.
 - Bakeoff → **arena** only when the plan names two designs that really differ, with at most 2 runners. One plausible design is built once, not raced (#2522: arena runners cost the most each, and one of each pair ships).
 - Reading a file → find the lines with `grep -n` first, then read only that range. Do not print files through the shell with `cat`, `sed -n` or `head`. Read a whole file only when you need all of it (#2535: shell output was 33.5% of what fills a session's context, mostly file reads).
 - The brief for any agent asks for what the user asked, in the user's verbs: confirm is not fix. Work you would add goes to the user as a question.
@@ -26,6 +27,8 @@ These rules add to `SKILL.md`, `worker.md` and the playbooks in this folder. Whe
 ## Subagents
 
 **Delegate only for parallel work.** A single task with nothing to run beside it stays in the main thread, where the context is already loaded. A subagent rereads what the main thread already knows, and its cache reads grow with each turn (#2522: a PR with subagents cost a mean of 2.9M weighted tokens, against 0.7M without).
+
+The exception is a queue. When the lead works through several issues or PRs in a row, each one goes to a fresh worker even though they run one at a time. The lead keeps only the plan, the reviews and the results, so it can run the whole queue without compacting.
 
 **One worker per pull request.** A worker's task is one PR, and the worker ends when that PR is open or merged per the repo's rules. Split larger work into PRs, not into longer workers. A worker does not start its own subagents.
 
