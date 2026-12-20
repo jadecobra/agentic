@@ -46,6 +46,10 @@ Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, 
 - Defaults. Map each default slug with the rows above: `claude-opus-5-5-xhigh-fast` is `opus xhigh`, `claude-opus-5-5-high-fast` is `opus high`, `claude-fable-5-2-high` is `fable high`, and `gemini-4-neon-xhigh` is `inherit-parent`.
 - Write. Write `~/.claude/rules/pstack-models.md` with no frontmatter, then the comment lines, the `# budget` line, and one line per role from step 5. Overwrite the whole file. Never put the role lines in `CLAUDE.md` or `AGENTS.md`.
 
+## Shell
+
+The Bash tool runs zsh on macOS. Write `"${VAR}:path"`, or quote the whole `ref:path` argument. In zsh an unbraced `$VAR:c…`, `$VAR:u…`, `$VAR:h…` or `$VAR:t…` is a history modifier, not a path.
+
 ## Paths
 
 | Cursor | Claude Code |
