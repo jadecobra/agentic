@@ -10,4 +10,4 @@ judgment and prose: opus xhigh
 arena runners: opus high, inherit-parent
 arena cross-judge pool: opus high, inherit-parent
 swarm workers: opus high
-interrogate reviewers: fable high, opus high, inherit-parent
+interrogate reviewers: opus high, sonnet high, inherit-parent
