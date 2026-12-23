@@ -18,6 +18,9 @@ These rules add to `SKILL.md`, `worker.md` and the playbooks in this folder. Whe
 ## Verification
 
 - To prove a check fails, commit or stage first, break a file on purpose, then restore it with `git checkout`: a checkout over a dirty tree wipes your own edits and leaves untracked files broken.
+- Install new test runners or verification CLIs as repo-managed devDependencies so local and remote CI run the same command and future sessions never skip them.
+- Before adding a timeout or `eventually` wait to tolerate a loading state in a UI or property test, inspect the component for semantic loading markers (`aria-busy`, `<progress>`, `data-state`) and assert immediately on non-loading elements.
+- Prove probabilistic or fuzzing test suites with a bounded local soak plus a small number of green remote CI runs across distinct commits, rather than multi-week remote CI waits.
 
 ## Autonomy
 
@@ -108,6 +111,7 @@ New playbook, at `playbooks/pr-review.md`.
 - A trivial single-file fix may run inline only when the plan says why. `comment-sicko` and same-surface verification stay mandatory.
 - When fixing a failing test or verification tool, first ask whether the check is still relevant or is an obsolete guard to delete rather than work around.
 - When PRs squash-merge or a pre-commit hook runs tests, verify the failure locally first, then default to committing the test and the fix together. Keep separate skip-marked RED commits (removing the skip in the fix commit) for repos that require separate `test(...)` history and have no gate that rejects a failing RED commit.
+- When fixing a lifecycle race inside a `useEffect` (`mountedRef`, unmount abort, stale state), first check whether removing the `useEffect` via server data loading or event-handler navigation eliminates the race at the root.
 
 ## Playbook: Feature
 
