@@ -50,6 +50,12 @@ Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, 
 
 The Bash tool runs zsh on macOS. Write `"${VAR}:path"`, or quote the whole `ref:path` argument. In zsh an unbraced `$VAR:c…`, `$VAR:u…`, `$VAR:h…` or `$VAR:t…` is a history modifier, not a path.
 
+zsh does not split an unquoted variable into words, so `X="-g a -g b"; rg $X` passes one argument. Put flags in an array, `X=(-g a -g b); rg "${X[@]}"`, or write them in the command.
+
+## Long commands
+
+Claude Code can move a foreground command to the background after a few minutes, whatever `timeout` says. The worker's turn ends, and the harness wakes it when the command exits. A brief that asks for a foreground check also says to commit and push first, then wait for the run and open the PR. The lead reads "waiting on its own background work" as normal and starts no second worker.
+
 ## Paths
 
 | Cursor | Claude Code |
