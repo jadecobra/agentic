@@ -13,6 +13,7 @@ These rules add to `SKILL.md`, `worker.md` and the playbooks in this folder. Whe
 - Told that a PR merged → read `gh pr view <n> --json state,mergedAt` and fetch trunk before acting on it. If trunk did not move, say so, and do not branch from the old head.
 - Bakeoff → **arena** only when the plan names two designs that really differ, with at most 2 runners. One plausible design is built once, not raced (#2522: arena runners cost the most each, and one of each pair ships).
 - Reading a file → find the lines with `grep -n` first, then read only that range. Do not print files through the shell with `cat`, `sed -n` or `head`. Read a whole file only when you need all of it (#2535: shell output was 33.5% of what fills a session's context, mostly file reads).
+- The conversation was summarized → read this file and the open playbook again before the next step. The host can bring `SKILL.md` back by itself, but not the files it points to.
 - The brief for any agent asks for what the user asked, in the user's verbs: confirm is not fix. Work you would add goes to the user as a question.
 
 ## Verification
@@ -57,6 +58,7 @@ These add to `worker.md`.
 ## Playbook: Opening a PR
 
 - The repo's own PR rules and template win over the playbook's title and body format.
+- Before each PR, list `/deslop`, **no-comments**, **unslop** and **technical-writing** as run or skipped, with the reason for each skip, and give that list in your reply. A pass of the repo's own checks does not replace them. A context summary carries the ones still open.
 - Work you find that the issue does not ask for (a related cleanup, a tooling fix) goes to its own issue, linked to the parent issue, for a separate session. Before you file it, search the open issues for the symptom (`gh issue list --search '<error text>'`). If one matches, comment on it instead of filing a new issue. Cross-linking related issues needs no ask.
 - Run the project's checks under the toolchain its CI uses. If one fails only on your local tool version or installed dependency tree, rerun it under what CI or production uses before you report a pass or call the failure pre-existing.
 - Before you report a pass, match the commit in the check's output to the head you are shipping. An exit code of 0 does not show what was tested.
