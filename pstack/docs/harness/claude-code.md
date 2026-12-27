@@ -56,6 +56,12 @@ zsh does not split an unquoted variable into words, so `X="-g a -g b"; rg $X` pa
 
 Claude Code can move a foreground command to the background after a few minutes, whatever `timeout` says. The worker's turn ends, and the harness wakes it when the command exits. A brief that asks for a foreground check also says to commit and push first, then wait for the run and open the PR. The lead reads "waiting on its own background work" as normal and starts no second worker.
 
+## Cloud sessions
+
+A `claude.ai/code/cshk_…` link is a share link, not a session id. The id is `session_` plus the first 24 characters after `cshk_`. Pass that id to the cloud `list_events` tool and to `SendMessage`. The local session tools do not know cloud sessions.
+
+"Not found" for that id means this account cannot reach the session: it ended, or another account owns it. An "untrusted device" error is also final. Do not retry either one. Say so, and leave the message as a comment on the session's pull request when the user agrees.
+
 ## Paths
 
 | Cursor | Claude Code |
