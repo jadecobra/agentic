@@ -47,6 +47,8 @@ The same holds for a session you start: it runs its long checks and benchmarks i
 
 When you ship a check or a gate, say where it runs and what gets around it, such as a local-only step, a CI that does not run, a merge path it never sees, or a process that still runs an older copy. A pipeline that ships its own code takes a change one run late, so prove the run after the merge, not the merge. Before you say a tool cannot do something, read its `--help` or manual.
 
+Woken by an event (a watch, a task notice, another session) that changes nothing the user must do or know → one line, with no recap. Do not ask an open question again until its facts change. When the user said to report only problems, a green result is not a report.
+
 ## Workers
 
 These add to `worker.md`.
