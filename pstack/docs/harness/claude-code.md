@@ -60,6 +60,10 @@ A `PreToolUse` hook reads the text of a command before the shell runs it. A `$VA
 
 Claude Code can move a foreground command to the background after a few minutes, whatever `timeout` says. The worker's turn ends, and the harness wakes it when the command exits. A brief that asks for a foreground check also says to commit and push first, then wait for the run and open the PR. The lead reads "waiting on its own background work" as normal and starts no second worker.
 
+## Sessions in the desktop app
+
+`start_session` makes a child of the session that calls it. `detach_session` (`mcp__ccd_session_mgmt__detach_session`) moves that child to top level. Only the session that started it can call it, and it cannot be undone. The tool refuses a session that the user started from a suggested-task card, so ask the user to choose "Detach to top level" in the sidebar.
+
 ## Cloud sessions
 
 A `claude.ai/code/cshk_…` link is a share link, not a session id. The id is `session_` plus the first 24 characters after `cshk_`. Pass that id to the cloud `list_events` tool and to `SendMessage`. The local session tools do not know cloud sessions.
