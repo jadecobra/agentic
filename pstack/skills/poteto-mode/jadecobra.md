@@ -37,6 +37,12 @@ These rules add to `SKILL.md`, `worker.md` and the playbooks in this folder. Whe
 
 The exception is a queue. When the lead works through several issues or PRs in a row, each one goes to a fresh worker even though they run one at a time. The lead keeps only the plan, the reviews and the results, so it can run the whole queue without compacting.
 
+**Who needs the result decides what you start.**
+
+- Your current answer needs it → a subagent.
+- Your session needs it, and the work ends in its own pull request → a child session. Archive it when that pull request is merged and you have its report.
+- The work goes on without you, such as a handoff, the next wave of a plan or an unrelated task → a session at top level. An app can make each session you start a child, so detach it as soon as it starts. A child wakes its parent, and archiving the parent can archive it too.
+
 **One worker per pull request.** A worker's task is one PR, and the worker ends when that PR is open or merged per the repo's rules. Split larger work into PRs, not into longer workers. A worker does not start its own subagents.
 
 **Mechanical batches** (sort, tag, rename or reformat across files) run on `claude-sonnet-5-5` at high.
