@@ -28,6 +28,8 @@ pstack skills use Cursor names. In Claude Code, read this file once per session,
 | `resume` | Spawn a new agent and paste the earlier result into its brief. |
 | `file_attachments` | List the paths in the brief. |
 
+The first line of a kickoff names the tool: `Read <path>/worker.md with the Read tool before anything else.` Without it, a new session opens the file with `cat`, and a repo's hook can refuse that.
+
 ## Models
 
 | Cursor | Claude Code |
@@ -52,6 +54,8 @@ The Bash tool runs zsh on macOS. Write `"${VAR}:path"`, or quote the whole `ref:
 
 zsh does not split an unquoted variable into words, so `X="-g a -g b"; rg $X` passes one argument. Put flags in an array, `X=(-g a -g b); rg "${X[@]}"`, or write them in the command.
 
+A `PreToolUse` hook reads the text of a command before the shell runs it. A `$VAR` path stays a name, and a file that the same command writes does not exist yet. Write the file in one call, then pass its full path in the next. One refused part stops the whole command.
+
 ## Long commands
 
 Claude Code can move a foreground command to the background after a few minutes, whatever `timeout` says. The worker's turn ends, and the harness wakes it when the command exits. A brief that asks for a foreground check also says to commit and push first, then wait for the run and open the PR. The lead reads "waiting on its own background work" as normal and starts no second worker.
@@ -61,6 +65,8 @@ Claude Code can move a foreground command to the background after a few minutes,
 A `claude.ai/code/cshk_…` link is a share link, not a session id. The id is `session_` plus the first 24 characters after `cshk_`. Pass that id to the cloud `list_events` tool and to `SendMessage`. The local session tools do not know cloud sessions.
 
 "Not found" for that id means this account cannot reach the session: it ended, or another account owns it. An "untrusted device" error is also final. Do not retry either one. Say so, and leave the message as a comment on the session's pull request when the user agrees.
+
+A cloud machine can stop minutes after a turn ends, and a detached process (`nohup`, `&`, a detached spawn) dies with it. Start long work with `run_in_background`, so the session tracks it.
 
 ## Paths
 
