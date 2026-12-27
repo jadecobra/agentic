@@ -23,11 +23,13 @@ These rules add to `SKILL.md`, `worker.md` and the playbooks in this folder. Whe
 - Install new test runners or verification CLIs as repo-managed devDependencies so local and remote CI run the same command and future sessions never skip them.
 - Before adding a timeout or `eventually` wait to tolerate a loading state in a UI or property test, inspect the component for semantic loading markers (`aria-busy`, `<progress>`, `data-state`) and assert immediately on non-loading elements.
 - Prove probabilistic or fuzzing test suites with a bounded local soak plus a small number of green remote CI runs across distinct commits, rather than multi-week remote CI waits.
+- A proof that waits for real events counts events, not days. Say how many are enough and why, and first answer from past events what they can answer.
 
 ## Autonomy
 
 - An irreversible write that the repo's always-on instructions grant needs no pause. Do it and prove the result is live.
 - A write that needs the user's yes is done by the session that received the yes, never passed to another session. Tell the other session it is done, so it does not repeat it.
+- A yes can arrive after the facts changed. Give the time of the check in the question. Before you act on the yes, fetch trunk and run that check again.
 
 ## Subagents
 
@@ -56,6 +58,7 @@ These add to `worker.md`.
 - Do not start agents. Do the work yourself, in the context you already have. The one exception is a read-only lookup agent on the cheapest model, and the first line of its kickoff is `Read <path>/worker.md before anything else.`
 - Reading a file → the same `grep -n` then ranged read rule as above.
 - Your task is one pull request. End when it is open or merged per the repo's rules.
+- The principle skills are not in your context. Read the one that fits, at `../principle-<name>/` from this folder, both files. **prove-it-works** before you say work is done. **explain-the-number** before you write or act on a number. **attack-the-premise** when a check or a reviewer finds a second serious fault in the same function. Then stop patching and test the method itself.
 - The repo's own PR rules and template (AGENTS.md, CLAUDE.md, `.github/pull_request_template.md`) win over the PR lines in `worker.md`.
 
 ## Playbook: Opening a PR
