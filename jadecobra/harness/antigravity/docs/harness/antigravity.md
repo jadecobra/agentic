@@ -59,6 +59,10 @@ Write `~/.gemini/config/rules/pstack-models.md` with no `alwaysApply` frontmatte
 
 `hooks.json` registers four `PreToolUse` guards on `run_command`: unquoted heredocs or backticks in `gh` bodies, test or lint output piped into `tail`, `head` or `grep` without `pipefail`, recursive `grep` without exclusions, and CI watch commands with `NotificationTimeoutSeconds` under 600. A denied command comes with its reason. Fix the command, don't route around the guard.
 
+## Sandbox
+
+Try standard sandbox mode first. If `git` fails reading `~/.config/git/claude-hooks.gitconfig` or `gh` (including `scripts/bin/gh`) fails reading `~/.config/gh/config.yml` or accessing the network, re-run only that command with `BypassSandbox: true`.
+
 ## Cursor-only features
 
 Antigravity has no Cursor Automations, Bugbot or built-in PR tool. When a step needs one, put one line in your reply, `Skipped in Antigravity: <step>. <reason>.`, then go on. Bugbot comments on a GitHub PR are ordinary review threads. A built-in PR tool maps to the forge command the step gives.
