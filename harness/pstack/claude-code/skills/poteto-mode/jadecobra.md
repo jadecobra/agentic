@@ -24,6 +24,8 @@ These rules add to `SKILL.md`, `worker.md` and the playbooks in this folder. Whe
 - Before adding a timeout or `eventually` wait to tolerate a loading state in a UI or property test, inspect the component for semantic loading markers (`aria-busy`, `<progress>`, `data-state`) and assert immediately on non-loading elements.
 - Prove probabilistic or fuzzing test suites with a bounded local soak plus a small number of green remote CI runs across distinct commits, rather than multi-week remote CI waits.
 - A proof that waits for real events counts events, not days. Say how many are enough and why, and first answer from past events what they can answer.
+- Before a long gate, select the focused checks from each object that the change touches, not only one. Follow the imports of a shared builder through its wrappers. Include check scripts, not only tests.
+- A check guards a write only when its own exit code decides. Do not put a pipe between the check and `&&`. Write the output to a file, or set `pipefail`.
 
 ## Autonomy
 
