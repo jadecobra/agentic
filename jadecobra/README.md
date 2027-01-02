@@ -16,7 +16,7 @@ Local rules live in each skill's `jadecobra.md`, never in upstream lines. `SKILL
 
 ## Guard hooks
 
-`jadecobra/harness/guards/guards.py` holds the checks (gh heredoc with backticks, piped checks without `pipefail`, recursive grep without `--exclude-dir`) with no harness I/O. Each harness has a thin adapter: Antigravity `scripts/guard-*.py`, Claude Code `hooks/hooks.json` plus `hooks/guard-bash.py`, pi `jadecobra/harness/pi/guards.js` (a `tool_call` extension listed in `package.json`, which calls the same module). `sync.sh` copies `guards.py` beside the Antigravity and Claude Code adapters and runs `jadecobra/test-guards.py` against the built trees. pi has no build step, so it needs `python3` on PATH and lets the command through without it.
+`jadecobra/harness/guards/guards.py` holds the checks (gh heredoc with backticks, a piped check or a `tail`, `head` or `tee` pipe before `&&` without `pipefail`, recursive grep without `--exclude-dir`) with no harness I/O. Each harness has a thin adapter: Antigravity `scripts/guard-*.py`, Claude Code `hooks/hooks.json` plus `hooks/guard-bash.py`, pi `jadecobra/harness/pi/guards.js` (a `tool_call` extension listed in `package.json`, which calls the same module). `sync.sh` copies `guards.py` beside the Antigravity and Claude Code adapters and runs `jadecobra/test-guards.py` against the built trees. pi has no build step, so it needs `python3` on PATH and lets the command through without it.
 
 ## Install
 
