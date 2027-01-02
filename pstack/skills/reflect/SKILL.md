@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Reflect
 
-Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.
+Read `jadecobra.md` in this folder once per session, and again after a compaction. It adds to this file and wins where they disagree.
 
 Mine this conversation for durable learnings and route each to an edit on an existing skill.
 
