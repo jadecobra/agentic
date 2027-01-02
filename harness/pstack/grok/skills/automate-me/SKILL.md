@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Automate me
 
-In Grok Build, read [the Grok Build adapter](../../docs/harness/grok.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Grok Build.
+In Grok Build, read [the Grok Build adapter](../../docs/harness/grok.md) once per session, and again after a compaction, before you follow this skill. It maps the Cursor names in pstack skills to Grok Build.
 
 A guided flow for turning the user's working conventions into a skill agents will follow. The output is one `-mode` skill tailored to them (e.g. `jay-mode`, `priya-mode`).
 

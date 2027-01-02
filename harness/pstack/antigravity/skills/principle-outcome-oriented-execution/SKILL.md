@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Outcome-Oriented Execution
 
-In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.
+In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session, and again after a compaction, before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.
 
 Optimize for the intended, verifiable end state rather than preserving smooth intermediate states.
 

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Technical writing
 
-In Grok Build, read [the Grok Build adapter](../../docs/harness/grok.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Grok Build.
+In Grok Build, read [the Grok Build adapter](../../docs/harness/grok.md) once per session, and again after a compaction, before you follow this skill. It maps the Cursor names in pstack skills to Grok Build.
 
 Write so a tired engineer understands on the first read.
 

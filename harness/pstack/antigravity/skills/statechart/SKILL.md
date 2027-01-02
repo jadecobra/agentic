@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Statechart
 
-In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.
+In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session, and again after a compaction, before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.
 
 Draw how a TLA+ system moves between states or how a Lean 4 proof works, in the operator's words.
 

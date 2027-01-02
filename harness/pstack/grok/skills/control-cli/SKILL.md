@@ -5,7 +5,7 @@ description: Build or adapt a local harness to drive, inspect, and profile an in
 
 # Control CLI
 
-In Grok Build, read [the Grok Build adapter](../../docs/harness/grok.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Grok Build.
+In Grok Build, read [the Grok Build adapter](../../docs/harness/grok.md) once per session, and again after a compaction, before you follow this skill. It maps the Cursor names in pstack skills to Grok Build.
 
 Use a repeatable local harness to exercise an interactive CLI instead of poking at it manually. First reuse the repo's own test/demo harness if it exists; otherwise assemble a temporary harness from standard local tools.
 

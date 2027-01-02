@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Subtract Before You Add
 
-In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.
+In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session, and again after a compaction, before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.
 
 When evolving a system, remove complexity first, then build. Default to subtraction.
 

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Make Operations Idempotent
 
-In Grok Build, read [the Grok Build adapter](../../docs/harness/grok.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Grok Build.
+In Grok Build, read [the Grok Build adapter](../../docs/harness/grok.md) once per session, and again after a compaction, before you follow this skill. It maps the Cursor names in pstack skills to Grok Build.
 
 Design every state-changing operation to converge to the correct state however many times it runs and wherever the previous run stopped.
 

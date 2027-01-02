@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Statechart
 
-In Grok Build, read [the Grok Build adapter](../../docs/harness/grok.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Grok Build.
+In Grok Build, read [the Grok Build adapter](../../docs/harness/grok.md) once per session, and again after a compaction, before you follow this skill. It maps the Cursor names in pstack skills to Grok Build.
 
 Draw how a TLA+ system moves between states or how a Lean 4 proof works, in the operator's words.
 

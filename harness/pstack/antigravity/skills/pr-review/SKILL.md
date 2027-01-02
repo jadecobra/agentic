@@ -5,7 +5,7 @@ description: "Review an existing pull request and return a verdict: PASS, PASS+N
 
 # PR review
 
-In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.
+In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session, and again after a compaction, before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.
 
 **You own the verdict. Check the diff, the logs, and the head.**
 
