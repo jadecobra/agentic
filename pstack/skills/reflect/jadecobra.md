@@ -2,7 +2,7 @@
 
 These replace the last paragraph of `SKILL.md`, its rule against a PR or a push included. Every approved edit lands in one place, the `jadecobra` branch of `github.com/jadecobra/agentic`, so it reaches every harness that installs from it.
 
-1. Find the fork checkout: the folder whose `upstream` remote is `cursor/plugins` and whose current branch is `jadecobra`. If there is none, stop and say so. Never copy a skill into a host's skills folder.
+1. Find the fork checkout: the folder whose `upstream` remote is `cursor/plugins` and whose current branch is `jadecobra`. If there is none, stop and say so. A Claude Code cloud session starts with none, so offer there to attach `jadecobra/agentic` with `add_repo`. The clone that it asks for is shallow and has only `dist`. In a shallow clone of `jadecobra`, `sync.sh` fails and leaves the branch rewritten, so get the whole history first: run `git fetch --unshallow origin +refs/heads/jadecobra:refs/remotes/origin/jadecobra`, then `git remote add upstream https://github.com/cursor/plugins` and `git checkout -b jadecobra origin/jadecobra`. Never copy a skill into a host's skills folder.
 2. Run `jadecobra/sync.sh` before the first edit. If it fails, stop and report its output. Do not edit on a stale branch.
 3. Edit the source skill under `pstack/skills/<skill>/`, never `harness/` and never a plugin cache.
 4. Put rules in the skill's `jadecobra.md`, creating it if needed, then run `jadecobra/pointer.sh` to link it from the skill's `SKILL.md`. Edit upstream lines in place only for frontmatter, such as a description that should fire more often.
