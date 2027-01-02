@@ -72,6 +72,14 @@ A `claude.ai/code/cshk_…` link is a share link, not a session id. The id is `s
 
 A cloud machine can stop minutes after a turn ends, and a detached process (`nohup`, `&`, a detached spawn) dies with it. Start long work with `run_in_background`, so the session tracks it.
 
+## Compaction
+
+A compaction summary can be written long before the compaction takes effect, so its time is not the time of the compaction. The `compact_boundary` record in the session's `.jsonl` has the real time. In one session the gaps were 47 and 21 minutes. Read that record before you say when a compaction happened, or what the session did after it. It prints the times in UTC:
+
+```bash
+grep -h '"subtype":"compact_boundary"' <session>.jsonl | grep -o '"timestamp":"[^"]*"'
+```
+
 ## Paths
 
 | Cursor | Claude Code |
