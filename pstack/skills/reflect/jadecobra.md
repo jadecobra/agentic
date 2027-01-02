@@ -16,3 +16,12 @@ These replace the last paragraph of `SKILL.md`, its rule against a PR or a push 
 - A needed workflow hidden behind `disable-model-invocation: true`, or buried in a user-only mode, is a finding: route it to `extract standalone skill: <kebab-name>`, or to removing that flag when the whole skill should fire on its own.
 - On every skill edit, quote frontmatter scalars, or use a folded block scalar (`>-`), whenever a value contains `: `. Validate the frontmatter and any repo skill-conformance checks before committing.
 - Resolve bundled paths relative to the skill file, not the working directory.
+- On a Mac with the Claude desktop app, end by comparing the app's copy of pstack with `dist`. Run this in the fork checkout, after the PR merges if you wait for it:
+
+  ```bash
+  git fetch -q origin dist
+  git show origin/dist:harness/pstack/claude-code/.claude-plugin/plugin.json | grep '"version"'
+  find "$HOME/Library/Application Support/Claude/local-agent-mode-sessions" -path '*/rpm/plugin_*/.claude-plugin/plugin.json' -exec grep -h '"version".*jadecobra' {} +
+  ```
+
+  The first version is `dist`, the next is the app. If they differ, the last line of your reply names both and says to update pstack in the app under Settings, Plugins. If there is no second version, the app has no copy of its own, so say nothing.
