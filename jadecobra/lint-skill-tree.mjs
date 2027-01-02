@@ -1,4 +1,4 @@
-// Lint pstack/ before sync pushes. Prints one line per failure, each naming the file. Exits 1 on any failure.
+// Lint pstack/ and the built harness/ before sync pushes. Prints one line per failure, each naming the file. Exits 1 on any failure.
 // usage: node jadecobra/lint-skill-tree.mjs   (from anywhere inside the repo)
 import fs from "node:fs";
 import path from "node:path";
@@ -124,6 +124,19 @@ const present = new Set(files(pbDir).filter((n) => n.endsWith(".md")).map((n) =>
 for (const n of named) if (!present.has(n)) fail(pokeFile, `names playbook "${n}", but ${rel(pbDir, n + ".md")} does not exist`);
 for (const n of present) if (!named.has(n)) fail(rel(pbDir, n + ".md"), `is not named in the Playbooks section of ${pokeFile} or ${forkFile}`);
 
+// Built skills: the line that names the harness adapter
+let adapterLines = 0;
+for (const host of dirs("harness/pstack")) {
+  for (const dir of dirs(rel("harness/pstack", host, "skills"))) {
+    const file = rel("harness/pstack", host, "skills", dir, "SKILL.md");
+    if (!exists(file)) continue;
+    const line = read(file).split("\n").find((l) => /\[the .+ adapter\]\(/.test(l));
+    if (!line) continue;
+    adapterLines++;
+    if (!line.includes("and again after a compaction")) fail(file, "the adapter line does not say to read it again after a compaction");
+  }
+}
+
 // Shell scripts
 const shellFiles = [];
 const walk = (d) => {
@@ -148,4 +161,4 @@ if (failures.length) {
   console.error(`lint-skill-tree: ${failures.length} failure(s)`);
   process.exit(1);
 }
-console.log(`lint-skill-tree: ok (${dirs(skillsDir).length} skills, ${indexed.size} principles, ${named.size} playbooks, ${shellFiles.length} shell scripts)`);
+console.log(`lint-skill-tree: ok (${dirs(skillsDir).length} skills, ${indexed.size} principles, ${named.size} playbooks, ${adapterLines} adapter lines, ${shellFiles.length} shell scripts)`);
