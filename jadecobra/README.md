@@ -12,6 +12,7 @@ Local rules live in each skill's `jadecobra.md`, never in upstream lines. `SKILL
 - `pointer.sh` adds the pointer line to every skill that has a `jadecobra.md`.
 - `.github/workflows/jadecobra-sync.yml` runs `sync.sh --push` every Monday at 09:17 UTC and after every push to `jadecobra` except its own, with a GitHub App token limited to Contents and Workflows write.
 - `.github/workflows/jadecobra-pr.yml` runs `sync.sh` without `--push` on each PR, then squash-merges a green non-draft PR from a branch in this repo. A fork's PR is checked but waits for the owner.
+- Upstream's `validate-plugins.yml` is disabled in this repo's Actions settings (`gh workflow disable validate-plugins.yml -R jadecobra/agentic`). Its harness check wants upstream's exact trees, so it fails on every PR that touches `pstack/`. `jadecobra-pr.yml` runs its other steps on the replayed tree. When upstream adds a step to that file, copy it over.
 
 ## Guard hooks
 
