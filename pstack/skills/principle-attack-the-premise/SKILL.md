@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Attack the Premise
 
-Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.
+Read `jadecobra.md` in this folder once per session, and again after a compaction. It adds to this file and wins where they disagree.
 
 When two or more fixes that share one premise have failed the same gate, suspect the premise, not the fixes.
 
