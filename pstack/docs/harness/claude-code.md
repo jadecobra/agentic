@@ -68,6 +68,8 @@ Claude Code can move a foreground command to the background after a few minutes,
 
 A `claude.ai/code/cshk_…` link is a share link, not a session id. The id is `session_` plus the first 24 characters after `cshk_`. Pass that id to the cloud `list_events` tool and to `SendMessage`. The local session tools do not know cloud sessions.
 
+A cloud session has no `.jsonl` on this machine. To read the transcript of one that this session started, give a subagent its id and the `list_events` tool, with `kinds` `user`, `assistant` and `result`, and `limit` 100. Page back with `before_id` set to the `first_id` of the last page, until `has_more` is no longer true. A page is often too large for the context, and then Claude Code saves it to a file and names the file. Read the saved pages with a script.
+
 "Not found" for that id means this account cannot reach the session: it ended, or another account owns it. An "untrusted device" error is also final. Do not retry either one. Say so, and leave the message as a comment on the session's pull request when the user agrees.
 
 A cloud machine can stop minutes after a turn ends, and a detached process (`nohup`, `&`, a detached spawn) dies with it. Start long work with `run_in_background`, so the session tracks it.
