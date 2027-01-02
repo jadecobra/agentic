@@ -64,7 +64,7 @@ cursor_tree() {
   LABEL="$label" HOST="$host" node -e '
     const fs = require("fs"), path = require("path");
     const dir = process.argv[1], { LABEL, HOST } = process.env;
-    const line = `In ${LABEL}, read [the ${LABEL} adapter](../../docs/harness/${HOST}.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to ${LABEL}.`;
+    const line = `In ${LABEL}, read [the ${LABEL} adapter](../../docs/harness/${HOST}.md) once per session, and again after a compaction, before you follow this skill. It maps the Cursor names in pstack skills to ${LABEL}.`;
     for (const s of fs.readdirSync(path.join(dir, "skills"))) {
       const f = path.join(dir, "skills", s, "SKILL.md");
       if (!fs.existsSync(f)) continue;
@@ -90,6 +90,9 @@ build() {
   node scripts/generate-pstack-harness-trees.mjs >/dev/null
   local extra
   for extra in $(bundled); do cp -R "$extra" harness/pstack/claude-code/skills/; done
+  # Upstream's generator writes this line. lint fails if upstream rewords it and this stops matching.
+  perl -pi -e 's/ once per session before you follow this skill\./ once per session, and again after a compaction, before you follow this skill./' \
+    harness/pstack/claude-code/skills/*/SKILL.md
   cursor_tree antigravity "Antigravity"
   cp jadecobra/harness/guards/guards.py harness/pstack/antigravity/scripts/
   mkdir -p harness/pstack/claude-code/hooks
