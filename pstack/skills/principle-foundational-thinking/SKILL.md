@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Foundational Thinking
 
-Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.
+Read `jadecobra.md` in this folder once per session, and again after a compaction. It adds to this file and wins where they disagree.
 
 Get the data shape right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths. DRY the structure, not every line.
 
