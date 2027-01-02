@@ -10,7 +10,7 @@ color: yellow
 
 In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.
 
-Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.
+Read `jadecobra.md` in this folder once per session, and again after a compaction. It adds to this file and wins where they disagree.
 
 Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `poteto-agent` prompt.
 

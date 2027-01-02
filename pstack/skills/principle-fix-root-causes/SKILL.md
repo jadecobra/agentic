@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Fix Root Causes
 
-Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.
+Read `jadecobra.md` in this folder once per session, and again after a compaction. It adds to this file and wins where they disagree.
 
 Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle.
 
