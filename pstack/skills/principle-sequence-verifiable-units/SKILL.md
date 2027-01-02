@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Sequence work into verifiable units
 
-Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.
+Read `jadecobra.md` in this folder once per session, and again after a compaction. It adds to this file and wins where they disagree.
 
 Order work as small units that each end in a state you can check, and do not advance until the current one is green.
 
