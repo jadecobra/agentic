@@ -43,17 +43,31 @@ def evaluate_gh_heredoc(command_line: str) -> dict[str, str]:
 
 
 CHECK_CMD_RE = re.compile(
-    r"\b(?:pytest|mypy|pyright|ruff|eslint|tsc|vitest|jest|(?:pnpm|npm)\s+test)\b"
+    r"\b(?:pytest|mypy|pyright|ruff|eslint|tsc|vitest|jest|(?:pnpm|npm)\s+test|bun\s+(?:test|run)|make\s+check)\b"
+)
+CHECK_SCRIPT_RE = re.compile(
+    r"(?:\b(?:node|bun|python3?|bash|sh)\s+(?:-\S+\s+)*|(?:^|[;&|]\s*)(?=\S*/))(?:\S*/)?check-[\w.-]+",
+    re.MULTILINE,
 )
 MASKING_PIPE_RE = re.compile(r"\|\s*(?:tail|head|grep)\b")
+PIPE_THEN_AND_RE = re.compile(r"(?<!\|)\|&?\s*(?:tail|head|tee)\b(?:[^;&|\n]|\d?>&\d)*&&")
 PIPEFAIL_RE = re.compile(r"\bset\s+(?:-[A-Za-z]*o\s+pipefail|-o\s+pipefail)\b")
 
 
 def evaluate_pipefail(command_line: str) -> dict[str, str]:
-    if (
-        CHECK_CMD_RE.search(command_line)
-        and MASKING_PIPE_RE.search(command_line)
-        and not PIPEFAIL_RE.search(command_line)
+    if PIPEFAIL_RE.search(command_line):
+        return {"decision": "allow"}
+    if PIPE_THEN_AND_RE.search(command_line):
+        return {
+            "decision": "deny",
+            "reason": (
+                "A pipe into tail/head/tee returns 0 even when the first command fails, so the "
+                "command after && still runs. Start with `set -o pipefail;`, or use `;` when the "
+                "next command does not depend on the first."
+            ),
+        }
+    if MASKING_PIPE_RE.search(command_line) and (
+        CHECK_CMD_RE.search(command_line) or CHECK_SCRIPT_RE.search(command_line)
     ):
         return {
             "decision": "deny",
