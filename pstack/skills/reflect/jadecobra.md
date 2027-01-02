@@ -11,6 +11,7 @@ These replace the destination rule at the end of `SKILL.md`. Every approved edit
 
 ## Also
 
+- Condense the transcript before you read it: `node scripts/condense-transcript.mjs <new folder in your scratch folder> <transcript.jsonl>...`. Pass the sessions and subagents it started too. Read `summary.md`, then each `part-NNN.md`, then `errors.md`. It reads Claude Code transcripts only. On another harness, read the transcript in ranges. The output can hold secrets, so never commit or publish it.
 - File each Backlog item to the backlog tracker without waiting, following the repo's issue templates. Search open and closed issues (`gh issue list --state all --limit 200`) first, and scope each issue to one problem. Only the Accepted list waits for approval.
 - A needed workflow hidden behind `disable-model-invocation: true`, or buried in a user-only mode, is a finding: route it to `extract standalone skill: <kebab-name>`, or to removing that flag when the whole skill should fire on its own.
 - On every skill edit, quote frontmatter scalars, or use a folded block scalar (`>-`), whenever a value contains `: `. Validate the frontmatter and any repo skill-conformance checks before committing.
