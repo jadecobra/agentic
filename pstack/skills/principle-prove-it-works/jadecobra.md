@@ -13,3 +13,5 @@ These add to `SKILL.md`. Where they disagree, this file wins.
 - Don't infer test coverage from top-of-file constants or fixture imports. Read the full test bodies for `skipTest` or network guards, or watch an unskipped run.
 - Don't cite green E2E CI on a route as proof of transient loading or error UX without confirming the runner exercises and asserts those intermediate states for every affected consumer.
 - Never claim a repo-wide sweep or search is complete from truncated output previews, even split with `head` and `tail`, until the full saved output is read or filtered line counts are verified.
+- When your own script stands in for the real caller, copy how the caller starts the program: its input, environment, group size and parallel count. Run one case that is known to pass before you trust a failure.
+- After a change to a test runner, compare what each test prints on the old and the new runner, and include a test that must fail. Status 0 does not show that a test ran.
