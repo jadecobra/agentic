@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Show me your work
 
-Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.
+Read `jadecobra.md` in this folder once per session, and again after a compaction. It adds to this file and wins where they disagree.
 
 Keep one canonical log.
 
