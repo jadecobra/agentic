@@ -23,6 +23,7 @@ Local rules live in each skill's `jadecobra.md`, never in upstream lines. `SKILL
 Everything installs from `dist`, the default branch. `jadecobra` is rewritten on every sync; `dist` gets one new commit with the same files each time, so it only moves forward.
 
 - Claude Code: `claude plugin marketplace add jadecobra/agentic`, then `claude plugin install pstack@jadecobra`.
+- Claude desktop app: it loads the Claude Code install above, unless the claude.ai account has its own copy of pstack. The account copy then wins, and it stays at the version claude.ai last read from GitHub. In the app, open Customize, then Plugins, and turn on "Sync automatically" for the `agentic` marketplace. "Check for updates" there updates it once. To see whether the account copy won, search `~/Library/Logs/Claude/main.log` for `exists in both remote and local`.
 - Grok Build: `grok plugin install 'jadecobra/agentic@dist#harness/pstack/grok' --trust`.
 - Antigravity: `agy plugin install` copies a git source once and cannot update it, so a launchd job fast-forwards a read-only clone of `dist` and the plugin symlink points at that clone. See `antigravity-update/README.md`.
 - pi: `pi install https://github.com/jadecobra/agentic`. A plain `pi update` skips packages and pi has no setting that updates them on start, so the Antigravity daily job also runs `pi update https://github.com/jadecobra/agentic`.
