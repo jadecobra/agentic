@@ -34,6 +34,14 @@ jobs:
           git remote add upstream https://github.com/cursor/plugins.git
           git checkout -q -B pr-check
           JADECOBRA_BRANCH=pr-check jadecobra/sync.sh
+      # The steps of upstream's "Validate plugins" that hold for a fork. That workflow is disabled here:
+      # its harness check wants upstream's exact trees, and sync.sh adds to them.
+      - name: Validate the replayed tree
+        run: |
+          npm install --no-save ajv ajv-formats fast-check@4.5.3
+          node scripts/validate-plugins.mjs
+          node --test scripts/test/*.test.mjs
+          node --disable-warning=ExperimentalWarning --test pstack/skills/*/scripts/test/*.test.ts
 
   merge:
     needs: check
