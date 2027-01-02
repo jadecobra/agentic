@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-LINE='Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.'
+LINE='Read `jadecobra.md` in this folder once per session, and again after a compaction. It adds to this file and wins where they disagree.'
 status=0
 for overlay in pstack/skills/*/jadecobra.md; do
   skill="$(dirname "$overlay")/SKILL.md"

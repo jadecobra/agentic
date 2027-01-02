@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Migrate Callers Then Delete Legacy APIs
 
-Read `jadecobra.md` in this folder once per session. It adds to this file and wins where they disagree.
+Read `jadecobra.md` in this folder once per session, and again after a compaction. It adds to this file and wins where they disagree.
 
 - Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details
 
